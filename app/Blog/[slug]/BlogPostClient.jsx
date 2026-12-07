@@ -144,6 +144,18 @@ function BlogPostPage({ initialPost, initialRelatedPosts = [] }) {
 
   const shareUrl = `${SITE_URL}/Blog/${post.slug}`;
   const encodedTitle = encodeURIComponent(post.title);
+  const publishedAt = post.published_at ? new Date(post.published_at) : null;
+  const updatedAt = post.updated_at ? new Date(post.updated_at) : null;
+  const publishedDate =
+    publishedAt && !Number.isNaN(publishedAt.getTime())
+      ? format(publishedAt, 'MMMM d, yyyy')
+      : null;
+  const updatedDate =
+    updatedAt &&
+    !Number.isNaN(updatedAt.getTime()) &&
+    (!publishedAt || updatedAt.getTime() > publishedAt.getTime())
+      ? format(updatedAt, 'MMMM d, yyyy')
+      : null;
 
   return (
     <div className="flex min-h-screen flex-col bg-white font-sans text-neutral-900 selection:bg-orange-200 selection:text-neutral-900">
@@ -172,9 +184,22 @@ function BlogPostPage({ initialPost, initialRelatedPosts = [] }) {
             <span className="bg-blaze-orange/10 px-3 py-1 text-xs font-semibold text-neutral-900">
               {post.category || "Uncategorized"}
             </span>
-            <span className="flex items-center gap-1 text-sm text-neutral-500">
-              {post.published_at ? format(new Date(post.published_at), 'MMMM d, yyyy') : 'Draft'}
-            </span>
+            {publishedDate && (
+              <time
+                dateTime={publishedAt.toISOString()}
+                className="flex items-center gap-1 text-sm text-neutral-500"
+              >
+                {publishedDate}
+              </time>
+            )}
+            {updatedDate && (
+              <time
+                dateTime={updatedAt.toISOString()}
+                className="text-sm text-neutral-500"
+              >
+                Updated {updatedDate}
+              </time>
+            )}
             <span className="text-sm text-neutral-500">By Mitch Sultan</span>
             <span className="flex items-center gap-1 text-sm text-neutral-500 before:mr-3 before:content-['•']">
               <Clock size={14} /> {post.reading_time_minutes || 5} min read

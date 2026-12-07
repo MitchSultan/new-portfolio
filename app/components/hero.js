@@ -11,19 +11,6 @@ const audiences = [
   { title: 'landscapers', scene: 'landscape' },
 ];
 
-function AnimatedText({ text }) {
-  return Array.from(text).map((letter, index) => (
-    <span
-      key={`${letter}-${index}`}
-      aria-hidden='true'
-      className='hero-intro-letter'
-      style={{ animationDelay: `${index * 24}ms` }}
-    >
-      {letter === ' ' ? '\u00a0' : letter}
-    </span>
-  ));
-}
-
 function HeroDoodle({ scene }) {
   return (
     <svg
@@ -208,27 +195,12 @@ export default function Hero() {
           {/* Main column: headline + actions */}
           <div className='order-1 flex flex-col md:order-2 md:col-span-9'>
             <div className='grid min-h-[40rem] flex-1 items-end gap-8 py-10 md:py-14 md:pl-8 lg:grid-cols-12 lg:gap-5'>
-              <h1
-                aria-label={`I help ${audience.title}. Get seen and sell online.`}
-                className='font-display text-5xl font-semibold leading-[0.95] tracking-tighter md:text-7xl lg:col-span-7 lg:text-7xl xl:text-8xl'
-              >
-                <span aria-hidden='true' className='block'>
-                  <AnimatedText text='I help' />
-                </span>
-                <span
-                  key={audience.title}
-                  aria-live='polite'
-                  aria-hidden='true'
-                  className='block text-blaze-orange'
-                >
-                  <AnimatedText text={audience.title} />
-                </span>
-                <span aria-hidden='true' className='block'>
-                  <AnimatedText text='Get seen and' />
-                </span>
-                <span aria-hidden='true' className='block'>
-                  <AnimatedText text='sell online.' />
-                </span>
+              <h1 className='font-display text-5xl font-semibold leading-[0.95] tracking-tighter md:text-7xl lg:col-span-7 lg:text-7xl xl:text-8xl'>
+                <span className='block'>Websites that help</span>{" "}
+                <span className='block text-blaze-orange'>
+                  property businesses
+                </span>{" "}
+                <span className='block'>get seen and sell online.</span>
               </h1>
 
               <div className='lg:col-span-5 lg:pb-2'>

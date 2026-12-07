@@ -29,6 +29,7 @@ export async function generateMetadata({ params }) {
       description,
       url: path,
       publishedTime: post.published_at || undefined,
+      modifiedTime: post.updated_at || post.published_at || undefined,
       ...(image ? { images: [{ url: image, alt: post.title }] } : {}),
     },
     twitter: {
@@ -61,7 +62,7 @@ export default async function BlogPostLayout({ children, params }) {
               description: post.excerpt || undefined,
               url: `${SITE_URL}${path}`,
               datePublished: post.published_at || undefined,
-              dateModified: post.updated_at || undefined,
+              dateModified: post.updated_at || post.published_at || undefined,
               image,
               articleSection: post.category || undefined,
               keywords: Array.isArray(post.tags) ? post.tags : undefined,

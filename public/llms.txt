@@ -1,0 +1,18 @@
+# Made by Mitch
+
+Made by Mitch is the portfolio and website of Mitch Sultan, a Nairobi web developer building websites and digital experiences for businesses in Kenya and other markets.
+
+## Key pages
+- [Home](https://www.madebymitch.com/): Website development for real estate businesses and property professionals.
+- [About](https://www.madebymitch.com/About): Background, experience, and approach.
+- [Services](https://www.madebymitch.com/Services): Web design, development, SEO, advertising, and content services.
+- [Web development](https://www.madebymitch.com/Services/web-development): Custom website development.
+- [Web design](https://www.madebymitch.com/Services/web-design): Website design services.
+- [SEO](https://www.madebymitch.com/Services/seo): Search engine optimization services.
+- [Website audit](https://www.madebymitch.com/Webaudits): Website performance, accessibility, best practices, and SEO audit tool.
+- [Projects](https://www.madebymitch.com/playground): Selected website and digital projects.
+- [Blog](https://www.madebymitch.com/Blog): Articles about web development and digital growth.
+- [Blog RSS feed](https://www.madebymitch.com/feed.xml): Recent published articles.
+- [Book an appointment](https://www.madebymitch.com/book-appointment): Schedule an introductory call.
+
+For current service details and contact options, use the linked public pages.

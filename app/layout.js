@@ -3,6 +3,7 @@ import "./globals.css";
 import ClientProviders from "./providers";
 import Tracker from "./components/Tracker";
 import JsonLd from "./components/JsonLd";
+import Script from "next/script";
 import { SITE_NAME, SITE_URL } from "../lib/seo";
 
 const montserrat = Montserrat({
@@ -63,16 +64,46 @@ export const metadata = {
     },
   },
   icons: { icon: "/favicon.ico" },
+  alternates: {
+    types: {
+      "application/rss+xml": `${SITE_URL}/feed.xml`,
+    },
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <Script id="google-tag-manager" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+            (function(w,d,s,l,i){
+              var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),
+                dl=l!=='dataLayer'?'&l='+l:'';
+              j.async=true;
+              j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+              f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-KSMG8HS3');
+          `}
+        </Script>
         <meta name="google-site-verification" content="8oWQjXaNYE-izREtHoHC5J0xHLTRLBnyFOQrE_mbfKw" />
         <meta name="p:domain_verify" content="f86266286b27ae5d70773ff19b0102ec"/>
       </head>
       <body className={`${montserrat.variable} ${roboto.variable} ${ptMono.variable} bg-surface text-text antialiased font-sans`}>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-KSMG8HS3"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <JsonLd
           data={[
             {
