@@ -2,6 +2,7 @@
 import dynamic from 'next/dynamic';
 import { ThemeProvider } from './context/ThemeContext';
 import { Analytics } from "@vercel/analytics/next";
+import PageTransition from './components/PageTransition';
 
 const ScrollTextReveal = dynamic(
   () => import('./components/ScrollTextReveal'),
@@ -13,7 +14,7 @@ export default function ClientProviders({ children }) {
     <ThemeProvider>
       <Analytics />
       <ScrollTextReveal />
-      {children}
+      <PageTransition>{children}</PageTransition>
     </ThemeProvider>
   );
 }
