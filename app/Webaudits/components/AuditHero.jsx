@@ -65,7 +65,7 @@ export default function AuditHero({ onStartAudit }) {
               autoComplete='off'
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              placeholder='madebymitch.com'
+              placeholder='madebymitch.co.ke'
               className='h-20 w-full bg-transparent px-0 text-xl placeholder:text-neutral-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-neutral-900 md:px-8 md:text-2xl'
             />
           </div>

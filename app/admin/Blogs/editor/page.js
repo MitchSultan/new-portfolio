@@ -416,7 +416,7 @@ function EditorForm() {
                 {postData.title || "Post Title Preview"}
               </div>
               <div className="text-xs text-green-700 dark:text-green-400 truncate">
-                madebymitch.com/blog/{postData.slug || "post-slug-preview"}
+                madebymitch.co.ke/blog/{postData.slug || "post-slug-preview"}
               </div>
               <div className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2">
                 {postData.excerpt || "Your post excerpt will appear here. Keep it concise and engaging for search results."}

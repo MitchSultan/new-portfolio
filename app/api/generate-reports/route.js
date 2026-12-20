@@ -138,7 +138,7 @@ export async function POST(request) {
 
         if (insertErr) throw insertErr;
 
-        // Branded URL (e.g. https://madebymitch.com/reports/uuid)
+        // Branded URL (e.g. https://madebymitch.co.ke/reports/uuid)
         const baseUrl = new URL(request.url).origin;
         const brandedUrl = `${baseUrl}/reports/${reportInsert.id}`;
 

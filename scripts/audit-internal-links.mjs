@@ -56,7 +56,7 @@ async function addSitemapUrls() {
     for (const location of locations) {
       let url = new URL(location);
       if (url.origin !== base.origin) {
-        if (!["madebymitch.com", "www.madebymitch.com"].includes(url.hostname)) {
+        if (!["madebymitch.co.ke", "www.madebymitch.co.ke"].includes(url.hostname)) {
           continue;
         }
         url = new URL(`${url.pathname}${url.search}`, base);

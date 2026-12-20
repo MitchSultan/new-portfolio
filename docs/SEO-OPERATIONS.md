@@ -3,7 +3,7 @@
 ## Verified project context
 
 - Brand: Made by Mitch / Mitch Sultan, inferred from the site header, footer, and existing social profiles.
-- Canonical host: `https://www.madebymitch.com`, matching the production Vercel primary domain. Vercel redirects the apex domain to `www`; do not add an opposing application-level redirect.
+- Canonical host: `https://www.madebymitch.co.ke`, matching the production Vercel primary domain. The apex domain redirects to `www`; do not add an opposing application-level redirect.
 - Business focus: Nairobi web development, with the homepage specifically targeting real-estate agents, developers, and property managers in Kenya.
 - Language: English. No `hreflang` is configured because the site does not provide translated pages.
 - No street address or public email is present. Therefore no LocalBusiness address or fabricated NAP is emitted. The schema identifies the business as an Organization/Person and describes service areas; WhatsApp is the visible contact channel.
@@ -102,8 +102,8 @@ Revisit this table against each provider's current crawler documentation and you
 
 ## Search Console and Bing setup
 
-1. Deploy the canonical host and verify `https://www.madebymitch.com/robots.txt` and `https://www.madebymitch.com/sitemap.xml`.
-2. In Google Search Console, add the Domain property (or URL-prefix property), complete DNS/site verification, then submit `https://www.madebymitch.com/sitemap.xml` under **Sitemaps**.
+1. Deploy the canonical host and verify `https://www.madebymitch.co.ke/robots.txt` and `https://www.madebymitch.co.ke/sitemap.xml`.
+2. In Google Search Console, add the Domain property (or URL-prefix property), complete DNS/site verification, then submit `https://www.madebymitch.co.ke/sitemap.xml` under **Sitemaps**.
 3. In Bing Webmaster Tools, import the verified Search Console property or verify the domain, then submit the same sitemap under **Sitemaps**.
 4. Inspect the homepage, an important service URL, and a published blog post with each tool's URL inspection/live test. Resolve canonical, crawl, and rendering reports before requesting indexing.
 5. Sitemap submission is a discovery hint, not an indexing guarantee. Do not ping deprecated sitemap-ping endpoints.
@@ -125,7 +125,7 @@ $env:INDEXNOW_KEY = $key
 Deploy the key file, then notify IndexNow after publishing or materially updating URLs:
 
 ```powershell
-npm run seo:indexnow -- https://www.madebymitch.com/Blog/your-updated-slug https://www.madebymitch.com/Services/seo
+npm run seo:indexnow -- https://www.madebymitch.co.ke/Blog/your-updated-slug https://www.madebymitch.co.ke/Services/seo
 ```
 
 The script verifies the public key file exists and matches `INDEXNOW_KEY`, sends URLs only for one host per request, and fails explicitly on rejected responses. Remove a generated key file from the repository if you do not want to use IndexNow.
@@ -140,7 +140,7 @@ npm run start
 ```
 
 ```powershell
-npm run seo:crawl -- https://www.madebymitch.com
+npm run seo:crawl -- https://www.madebymitch.co.ke
 ```
 
 For local validation, use `http://localhost:3000`. The report lists inbound links, orphaned sitemap URLs, routes deeper than three internal clicks, broken internal URLs, and redirecting internal URLs. The crawler follows internal HTML links and reads sitemap entries; it does not authenticate into admin areas.

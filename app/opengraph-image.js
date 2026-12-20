@@ -34,7 +34,7 @@ export default function OpenGraphImage() {
             Nairobi web developer · Kenya
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 24 }}>madebymitch.com</div>
+        <div style={{ display: "flex", fontSize: 24 }}>madebymitch.co.ke</div>
       </div>
     ),
     size
