@@ -141,7 +141,7 @@ export default function Hero() {
 
       <section className='hero-statement'>
         <p>
-          I build websites that help property businesses{' '}
+          I build brand websites that help businesses{' '}
           <br></br><span>get seen and sell online.</span>
         </p>
       </section>

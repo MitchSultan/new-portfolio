@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { NextResponse } from "next/server";
+import { createServerSupabaseClient } from "../../../lib/server-supabase";
 
 const GUIDE_FILENAME = "The 2027 Search & AI Visibility Playbook (1).pdf";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -59,6 +60,36 @@ export async function POST(request) {
     );
   }
 
+  let supabase;
+  try {
+    supabase = createServerSupabaseClient();
+  } catch (error) {
+    console.error("Guide subscriber storage is not configured:", error);
+    return NextResponse.json(
+      { error: "Guide requests are temporarily unavailable. Please try again later." },
+      { status: 503 },
+    );
+  }
+
+  try {
+    const { error } = await supabase.from("guide_subscribers").upsert(
+      {
+        name,
+        email: email.toLowerCase(),
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "email" },
+    );
+
+    if (error) throw error;
+  } catch (error) {
+    console.error("Failed to store guide subscriber:", error);
+    return NextResponse.json(
+      { error: "We couldn't record your guide request. Please try again." },
+      { status: 503 },
+    );
+  }
+
   let response;
   try {
     response = await fetch("https://api.resend.com/emails", {
@@ -69,7 +100,7 @@ export async function POST(request) {
       },
       body: JSON.stringify({
         from: sender,
-        to: [email],
+        to: [email.toLowerCase()],
         subject: "Your Search & AI Visibility Playbook",
         html: `<p>Hi ${escapeHtml(name)},</p><p>Thanks for requesting the 2027 Search &amp; AI Visibility Playbook. You can find your copy attached to this email.</p><p>Best,<br>Mitch</p>`,
         attachments: [

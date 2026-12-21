@@ -1,89 +1,81 @@
-"use client";
-import React, { useState } from 'react';
-import { supabase } from '../lib/supabase/server';
-import { useRouter } from 'next/navigation';
+"use client"
+
+import { useState } from "react"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { GalleryVerticalEndIcon } from "lucide-react"
+
+import { LoginForm } from "@/components/login-form"
+import { supabase } from "../lib/supabase/server"
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const router = useRouter();
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState("")
+  const router = useRouter()
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError(null);
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    setLoading(true)
+    setError("")
 
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
         password,
-      });
+      })
 
-      if (error) throw error;
-
-      router.push('/admin');
-    } catch (err) {
-      setError(err.message);
+      if (signInError) throw signInError
+      router.replace("/admin")
+    } catch (signInError) {
+      console.error("Admin sign-in failed:", signInError)
+      setError("Sign-in failed. Check your administrator email and password.")
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8">
-        <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white">
-            Sign in to Admin Dashboard
-          </h2>
+    <main className="grid min-h-svh bg-background lg:grid-cols-2">
+      <div className="flex flex-col gap-8 p-6 md:p-10">
+        <Link
+          href="/"
+          className="flex items-center gap-2 self-center font-medium md:self-start"
+        >
+          <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+            <GalleryVerticalEndIcon className="size-4" />
+          </span>
+          MadeByMitch Admin
+        </Link>
+        <div className="flex flex-1 items-center justify-center">
+          <div className="w-full max-w-sm">
+            <LoginForm
+              email={email}
+              password={password}
+              onEmailChange={setEmail}
+              onPasswordChange={setPassword}
+              onSubmit={handleSubmit}
+              error={error}
+              loading={loading}
+            />
+          </div>
         </div>
-        <form className="mt-8 space-y-6" onSubmit={handleLogin}>
-          <div className="rounded-md shadow-sm -space-y-px">
-            <div>
-              <input
-                id="email-address"
-                name="email"
-                type="email"
-                required
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 focus:z-10 sm:text-sm"
-                placeholder="Email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-            <div>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                required
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 focus:z-10 sm:text-sm"
-                placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </div>
-          </div>
-
-          {error && (
-            <div className="text-red-500 text-sm text-center">
-              {error}
-            </div>
-          )}
-
-          <div>
-            <button
-              type="submit"
-              disabled={loading}
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50"
-            >
-              {loading ? 'Signing in...' : 'Sign in'}
-            </button>
-          </div>
-        </form>
       </div>
-    </div>
-  );
+      <div className="relative hidden flex-col justify-between overflow-hidden bg-primary p-10 text-primary-foreground lg:flex">
+        <p className="relative text-sm font-medium">MadeByMitch · Admin</p>
+        <div className="relative max-w-lg">
+          <p className="text-4xl font-semibold leading-tight tracking-tight">
+            A clearer view of your work, audience, and guide requests.
+          </p>
+          <p className="mt-4 text-sm text-primary-foreground/75">
+            Sign in to manage your portfolio and see who requested the free guide.
+          </p>
+        </div>
+        <p className="relative text-xs text-primary-foreground/70">
+          Private workspace
+        </p>
+      </div>
+    </main>
+  )
 }

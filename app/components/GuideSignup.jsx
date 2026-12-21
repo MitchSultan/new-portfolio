@@ -120,7 +120,7 @@ export default function GuideSignup() {
             ref={triggerRef}
             type="button"
             onClick={openPopup}
-            className="flex min-h-12 items-center justify-between gap-8 border border-neutral-900 bg-neutral-900 px-5 py-3 text-left text-sm font-semibold text-white transition-colors hover:bg-white hover:text-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900"
+            className="flex min-h-12 items-center justify-between gap-8 border border-neutral-900 bg-primary px-5 py-3 text-left text-sm font-semibold text-white transition-colors hover:bg-secondary hover:text-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900"
           >
             <span>Send me the guide</span>
             <span aria-hidden="true">→</span>
@@ -171,7 +171,7 @@ export default function GuideSignup() {
                 <button
                   type="button"
                   onClick={closePopup}
-                  className="mt-7 border border-neutral-900 px-5 py-3 text-sm font-semibold hover:bg-neutral-900 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                  className="mt-7 border bg-primary text-white border-neutral-900 px-5 py-3 text-sm font-semibold hover:bg-secondary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
                 >
                   Done
                 </button>
@@ -191,12 +191,12 @@ export default function GuideSignup() {
                   </p>
                 </div>
                 <form onSubmit={handleSubmit} className="px-6 pb-7 pt-5">
-                  <label
+                  {/* <label
                     htmlFor="guide-signup-name"
                     className="mb-2 block text-sm font-medium"
                   >
                     Your name
-                  </label>
+                  </label> */}
                   <input
                     ref={nameInputRef}
                     id="guide-signup-name"
@@ -233,7 +233,7 @@ export default function GuideSignup() {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="mt-6 flex min-h-12 w-full items-center justify-between border border-neutral-900 bg-neutral-900 px-5 py-3 text-left text-sm font-semibold text-white transition-colors hover:bg-white hover:text-neutral-900 disabled:cursor-wait disabled:opacity-60"
+                    className="mt-6 flex min-h-12 w-full items-center justify-between border border-neutral-900 bg-primary px-5 py-3 text-left text-sm font-semibold text-white transition-colors hover:bg-secondary hover:text-neutral-900 disabled:cursor-wait disabled:opacity-60"
                   >
                     <span>
                       {status === "sending" ? "Sending..." : "Email me the guide"}

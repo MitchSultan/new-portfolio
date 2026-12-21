@@ -1,101 +1,114 @@
-"use client";
-import React, { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase/server';
-import { useRouter, usePathname } from 'next/navigation';
-import Link from 'next/link';
-import { LayoutDashboard, FolderKanban, LogOut } from '@/lib/lucide';
+"use client"
 
-function AdminLayout({ children }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const [loading, setLoading] = useState(true);
+import { useEffect, useState } from "react"
+import { useRouter } from "next/navigation"
+
+import { AppSidebar } from "@/components/app-sidebar"
+import { SiteHeader } from "@/components/site-header"
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
+import { supabase } from "../lib/supabase/server"
+
+export default function AdminGuard({ children }) {
+  const router = useRouter()
+  const [session, setSession] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [authError, setAuthError] = useState("")
 
   useEffect(() => {
-    const checkUser = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        router.push('/login');
+    let active = true
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (!active) return
+      if (!nextSession) {
+        setSession(null)
+        router.replace("/login")
+        return
       }
-      setLoading(false);
-    };
 
-    checkUser();
+      setSession(nextSession)
+      setLoading(false)
+    })
 
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_OUT' || !session) {
-        router.push('/login');
-      }
-    });
+    supabase.auth
+      .getSession()
+      .then(({ data, error }) => {
+        if (!active) return
+        if (error) throw error
+        if (!data.session) {
+          router.replace("/login")
+          return
+        }
+
+        setSession(data.session)
+        setLoading(false)
+      })
+      .catch((error) => {
+        console.error("Unable to verify admin session:", error)
+        if (!active) return
+        setAuthError("Unable to verify your sign-in. Please sign in again.")
+        setLoading(false)
+      })
 
     return () => {
-      subscription.unsubscribe();
+      active = false
+      subscription.unsubscribe()
     }
-  }, [router]);
+  }, [router])
 
   const handleLogout = async () => {
-    await supabase.auth.signOut();
-    router.push('/login');
-  };
+    const { error } = await supabase.auth.signOut()
+    if (error) {
+      console.error("Unable to sign out:", error)
+      setAuthError("Unable to sign out. Please try again.")
+      return
+    }
+    router.replace("/login")
+  }
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        Checking admin access...
+      </div>
+    )
+  }
+
+  if (!session) {
+    return (
+      <div className="flex min-h-screen items-center justify-center px-6 text-center">
+        {authError || "Redirecting to sign in..."}
+      </div>
+    )
+  }
+
+  const user = {
+    name:
+      session.user.user_metadata?.full_name ||
+      session.user.email?.split("@")[0] ||
+      "Admin",
+    email: session.user.email || "",
   }
 
   return (
-    <div className="flex h-screen bg-gray-100 dark:bg-gray-900">
-      {/* Sidebar */}
-      <div className="w-64 bg-white dark:bg-gray-800 shadow-md">
-        <div className="p-6">
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Admin</h1>
-        </div>
-        <nav className="mt-6">
-          <Link
-            href="/admin"
-            className={`flex items-center px-6 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 ${pathname === '/admin' ? 'bg-gray-100 dark:bg-gray-700' : ''}`}
-          >
-            <LayoutDashboard className="w-5 h-5 mr-3" />
-            Dashboard
-          </Link>
-          <Link
-            href="/admin/projects"
-            className={`flex items-center px-6 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 ${pathname.startsWith('/admin/projects') ? 'bg-gray-100 dark:bg-gray-700' : ''}`}
-          >
-            <FolderKanban className="w-5 h-5 mr-3" />
-            Projects
-          </Link>
-          <Link
-            href="/admin/affiliates"
-            className={`flex items-center px-6 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 ${pathname.startsWith('/admin/affiliates') ? 'bg-gray-100 dark:bg-gray-700' : ''}`}
-          >
-            <FolderKanban className="w-5 h-5 mr-3" />
-            Affiliates
-          </Link>
-          <Link
-            href="/admin/Blogs"
-            className={`flex items-center px-6 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 ${pathname.startsWith('/admin/affiliates') ? 'bg-gray-100 dark:bg-gray-700' : ''}`}
-          >
-            <FolderKanban className="w-5 h-5 mr-3" />
-            Blogs
-          </Link>
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center px-6 py-3 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/10 mt-auto"
-          >
-            <LogOut className="w-5 h-5 mr-3" />
-            Logout
-          </button>
-        </nav>
-      </div>
-
-      {/* Main Content */}
-      <div className="flex-1 overflow-auto">
-        <div className="p-8">
+    <SidebarProvider
+      style={{
+        "--sidebar-width": "18rem",
+        "--header-height": "3rem",
+      }}
+    >
+      <AppSidebar user={user} onLogout={handleLogout} />
+      <SidebarInset>
+        <SiteHeader />
+        <div className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
+          {authError && (
+            <p role="alert" className="text-sm text-destructive">
+              {authError}
+            </p>
+          )}
           {children}
         </div>
-      </div>
-    </div>
-  );
+      </SidebarInset>
+    </SidebarProvider>
+  )
 }
-
-export default AdminLayout;

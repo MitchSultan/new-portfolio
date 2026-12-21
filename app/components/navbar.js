@@ -9,7 +9,7 @@ const navItems = [
     title: 'Projects',
     href: '/playground',
     children: [
-      { label: 'Evolve Sphere', href: 'https://evolvesphereconsulting.com' },
+      { label: 'Utu Crest', href: 'https://utucrestglobal.co.ke' },
       { label: 'Teeside Ltd', href: 'https://teesidemanagementltd.co.ke' },
       { label: 'The Other Guys', href: 'https://theotherguyske.org' },
       { label: 'Luxury by Tina', href: 'https://luxurybytina.com' },
