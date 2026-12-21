@@ -6,6 +6,7 @@ import SecurityCards from "./components/securitycards";
 import NewTest from "./components/new-test";
 import Footer from "./components/footer";
 import HomeBelowFold from "./components/HomeBelowFold";
+import GuideSignup from "./components/GuideSignup";
 import JsonLd from "./components/JsonLd";
 import { pageMetadata } from "../lib/seo";
 import { SITE_URL } from "../lib/seo";
@@ -36,7 +37,7 @@ export default function Page() {
       />
       <Navbar />
       <Hero />
-      
+      <GuideSignup />
       <HomeBelowFold />
       {/* <About /> */}
       <NewTest />
