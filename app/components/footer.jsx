@@ -26,7 +26,7 @@ const linkGroups = [
     title: 'Resources',
     links: [
       { label: 'Color palette', href: '/colorPalette' },
-      { label: 'Project portfolio', href: '/playground' },
+      { label: 'Project portfolio', href: '/work' },
       { label: 'Web development insights', href: '/Blog' },
     ],
   },

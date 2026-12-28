@@ -35,7 +35,9 @@ export default function ScrollTextReveal() {
         if (
           initialized.has(heading) ||
           heading.hasAttribute('data-scroll-reveal') ||
-          heading.closest('nav, [role="navigation"], [aria-hidden="true"]') ||
+          heading.closest(
+            'nav, [role="navigation"], [aria-hidden="true"], [data-work-motion], [data-no-scroll-reveal]'
+          ) ||
           (!heading.matches(HEADING_SELECTOR) && heading.querySelector(TEXT_SELECTOR))
         ) {
           return;

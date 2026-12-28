@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 const navItems = [
   {
     title: 'Projects',
-    href: '/playground',
+    href: '/work',
     children: [
       { label: 'Utu Crest', href: 'https://utucrestglobal.co.ke' },
       { label: 'Teeside Ltd', href: 'https://teesidemanagementltd.co.ke' },

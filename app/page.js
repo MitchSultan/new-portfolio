@@ -37,7 +37,6 @@ export default function Page() {
       />
       <Navbar />
       <Hero />
-      <GuideSignup />
       <HomeBelowFold />
       {/* <About /> */}
       <NewTest />
@@ -47,6 +46,8 @@ export default function Page() {
         scrollLength="300vh"
       /> */}
       {/* <SecurityCards /> */}
+      
+      <GuideSignup />
       <Footer />
     </div>
   );

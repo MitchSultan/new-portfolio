@@ -1,52 +1,128 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { supabase } from '@/app/lib/supabase/server';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft } from '@/lib/lucide';
 import Link from 'next/link';
 
-export default function ProjectForm({ initialData = {}, isEditing = false }) {
-  const router = useRouter();
-  const [loading, setLoading] = useState(false);
-  const [formData, setFormData] = useState({
-    title: '',
+const slugify = (value) =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const asText = (value) => (Array.isArray(value) ? value.join(', ') : value || '');
+
+const getInitialFormData = (initialData) => {
+  const title = initialData.title || '';
+  const cover =
+    initialData.cover && typeof initialData.cover === 'object'
+      ? initialData.cover
+      : {};
+
+  return {
+    title,
     niche: '',
     image: '',
     live_url: '',
     description: '',
-    technologies: '', // Will treat as comma-separated string for input
-    features: '', // Will treat as newline-separated string for input
+    technologies: '',
+    features: '',
     timeline: '',
     team_size: '',
     challenges: '',
     results: '',
-    ...initialData
-  });
+    ...initialData,
+    slug: initialData.slug || slugify(title),
+    summary: initialData.summary || '',
+    year: initialData.year == null ? '' : String(initialData.year),
+    introText: Array.isArray(initialData.intro)
+      ? initialData.intro.join('\n\n')
+      : '',
+    servicesText: Array.isArray(initialData.services)
+      ? initialData.services.join('\n')
+      : '',
+    cover_alt: cover.alt || (title ? `Website preview for ${title}` : ''),
+    blocksText: JSON.stringify(
+      Array.isArray(initialData.blocks) ? initialData.blocks : [],
+      null,
+      2
+    ),
+    closing_statement: initialData.closing_statement || '',
+    portrait_tint: initialData.portrait_tint || '#f3ece7',
+    technologies: asText(initialData.technologies),
+    features: Array.isArray(initialData.features)
+      ? initialData.features.join('\n')
+      : initialData.features || '',
+  };
+};
 
-  // Convert array to string for display if editing
-  useEffect(() => {
-    if (initialData.technologies && Array.isArray(initialData.technologies)) {
-      setFormData(prev => ({ ...prev, technologies: initialData.technologies.join(', ') }));
-    }
-    if (initialData.features && Array.isArray(initialData.features)) {
-      setFormData(prev => ({ ...prev, features: initialData.features.join('\n') }));
-    }
-  }, [initialData]);
+export default function ProjectForm({ initialData = {}, isEditing = false }) {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState(() => getInitialFormData(initialData));
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+      ...(name === 'title' && !prev.slug ? { slug: slugify(value) } : {}),
+    }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
 
-    // Process arrays
+    const parsedYear = formData.year.trim() ? Number(formData.year) : null;
+    if (parsedYear !== null && !Number.isInteger(parsedYear)) {
+      alert('Enter a valid whole-number project year.');
+      setLoading(false);
+      return;
+    }
+
+    let blocks;
+    try {
+      blocks = JSON.parse(formData.blocksText);
+      if (!Array.isArray(blocks)) {
+        throw new Error('Case-study blocks must be a JSON array.');
+      }
+    } catch (error) {
+      alert(`Invalid case-study blocks: ${error.message}`);
+      setLoading(false);
+      return;
+    }
+
+    const { introText, servicesText, blocksText, cover_alt, ...databaseFields } =
+      formData;
     const submissionData = {
-      ...formData,
-      technologies: formData.technologies.split(',').map(item => item.trim()).filter(Boolean),
-      features: formData.features.split('\n').map(item => item.trim()).filter(Boolean)
+      ...databaseFields,
+      slug: formData.slug.trim() || slugify(formData.title),
+      summary: formData.summary.trim(),
+      year: parsedYear,
+      intro: introText
+        .split(/\n\s*\n/)
+        .map((paragraph) => paragraph.trim())
+        .filter(Boolean),
+      services: servicesText
+        .split('\n')
+        .map((service) => service.trim())
+        .filter(Boolean),
+      cover: {
+        src: formData.image.trim() || null,
+        alt: cover_alt.trim() || `Website preview for ${formData.title}`,
+      },
+      blocks,
+      closing_statement: formData.closing_statement.trim(),
+      technologies: formData.technologies
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean),
+      features: formData.features
+        .split('\n')
+        .map((item) => item.trim())
+        .filter(Boolean),
     };
 
     try {
@@ -95,12 +171,56 @@ export default function ProjectForm({ initialData = {}, isEditing = false }) {
             className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-primary-500 focus:border-primary-500 bg-transparent"
           />
         </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">URL slug</label>
+          <input
+            type="text"
+            name="slug"
+            required
+            value={formData.slug}
+            onChange={handleChange}
+            placeholder="project-name"
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-primary-500 focus:border-primary-500 bg-transparent"
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Project year</label>
+          <input
+            type="number"
+            name="year"
+            min="1900"
+            max="2100"
+            value={formData.year}
+            onChange={handleChange}
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-primary-500 focus:border-primary-500 bg-transparent"
+          />
+        </div>
+        <div className="col-span-2">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">One-line summary</label>
+          <input
+            type="text"
+            name="summary"
+            value={formData.summary}
+            onChange={handleChange}
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-primary-500 focus:border-primary-500 bg-transparent"
+          />
+        </div>
         <div className="col-span-2">
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Image URL</label>
           <input
             type="text"
             name="image"
             value={formData.image}
+            onChange={handleChange}
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-primary-500 focus:border-primary-500 bg-transparent"
+          />
+        </div>
+        <div className="col-span-2">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Cover image alt text</label>
+          <input
+            type="text"
+            name="cover_alt"
+            value={formData.cover_alt}
             onChange={handleChange}
             className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-primary-500 focus:border-primary-500 bg-transparent"
           />
@@ -124,6 +244,58 @@ export default function ProjectForm({ initialData = {}, isEditing = false }) {
             onChange={handleChange}
             className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-primary-500 focus:border-primary-500 bg-transparent"
           ></textarea>
+        </div>
+        <div className="col-span-2">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Case-study introduction</label>
+          <textarea
+            name="introText"
+            rows="5"
+            value={formData.introText}
+            onChange={handleChange}
+            placeholder="Enter two short paragraphs, separated by a blank line."
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-primary-500 focus:border-primary-500 bg-transparent"
+          />
+        </div>
+        <div className="col-span-2">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Services (one per line)</label>
+          <textarea
+            name="servicesText"
+            rows="3"
+            value={formData.servicesText}
+            onChange={handleChange}
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-primary-500 focus:border-primary-500 bg-transparent"
+          />
+        </div>
+        <div className="col-span-2">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Case-study content blocks (JSON array)</label>
+          <textarea
+            name="blocksText"
+            rows="12"
+            value={formData.blocksText}
+            onChange={handleChange}
+            placeholder={'[{"type":"text","heading":"The brief","paragraph":"..."},{"type":"wide","src":"/projects/example.webp","alt":"..."}]'}
+            className="w-full font-mono text-sm px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-primary-500 focus:border-primary-500 bg-transparent"
+          />
+        </div>
+        <div className="col-span-2">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Closing statement</label>
+          <input
+            type="text"
+            name="closing_statement"
+            value={formData.closing_statement}
+            onChange={handleChange}
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-primary-500 focus:border-primary-500 bg-transparent"
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Portrait panel tint</label>
+          <input
+            type="color"
+            name="portrait_tint"
+            value={formData.portrait_tint}
+            onChange={handleChange}
+            className="h-10 w-full border border-gray-300 bg-transparent p-1"
+          />
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Technologies (comma separated)</label>

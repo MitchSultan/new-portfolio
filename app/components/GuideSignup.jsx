@@ -132,6 +132,7 @@ export default function GuideSignup() {
         createPortal(
           <div
             className="fixed inset-0 z-[10001] flex items-center justify-center overflow-y-auto bg-neutral-900/60 p-4"
+            data-no-scroll-reveal
             onMouseDown={(event) => {
               if (event.target === event.currentTarget) closePopup();
             }}
@@ -191,12 +192,12 @@ export default function GuideSignup() {
                   </p>
                 </div>
                 <form onSubmit={handleSubmit} className="px-6 pb-7 pt-5">
-                  {/* <label
+                  <label
                     htmlFor="guide-signup-name"
                     className="mb-2 block text-sm font-medium"
                   >
                     Your name
-                  </label> */}
+                  </label>
                   <input
                     ref={nameInputRef}
                     id="guide-signup-name"
@@ -206,7 +207,7 @@ export default function GuideSignup() {
                     maxLength={100}
                     value={name}
                     onChange={(event) => setName(event.target.value)}
-                    className="mb-5 h-12 w-full border border-neutral-300 px-3 outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900"
+                    className="mb-5 h-12 w-full border border-primary px-3 outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900"
                   />
                   <label
                     htmlFor="guide-signup-email"
@@ -223,7 +224,7 @@ export default function GuideSignup() {
                     maxLength={254}
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
-                    className="h-12 w-full border border-neutral-300 px-3 outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900"
+                    className="h-12 w-full border border-primary px-3 outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900"
                   />
                   {status === "error" && (
                     <p role="alert" className="mt-3 text-sm text-red-700">

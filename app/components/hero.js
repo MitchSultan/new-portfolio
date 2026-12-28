@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const projects = [
   {
     name: 'Evolve Sphere Consulting',
-    image: '/projects/evolve.webp',
+    image: '/projects/canvas.webp',
     alt: 'Evolve Sphere Consulting website for executive leadership coaching',
   },
   {
@@ -22,7 +22,7 @@ const projects = [
   },
   {
     name: 'Reuben Chumba',
-    image: '/images/choice-small.png',
+    image: '/projects/nesh.webp',
     alt: 'Reuben Chumba electrical engineer portfolio website',
   },
   {

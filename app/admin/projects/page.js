@@ -52,6 +52,10 @@ export default function AdminProjects() {
           Add Project
         </Link>
       </div>
+      <p className="mb-6 text-sm text-gray-500">
+        Public case studies are sourced from <code>lib/portfolio-projects.js</code>.
+        Keep that file in sync when changing project content here.
+      </p>
 
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
         {loading ? (
@@ -63,6 +67,7 @@ export default function AdminProjects() {
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Image</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Title</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Case study</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Niche</th>
                   <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
                 </tr>
@@ -78,6 +83,14 @@ export default function AdminProjects() {
                       <a href={project.live_url} target="_blank" className="text-xs text-blue-500 hover:underline flex items-center mt-1">
                         View Live <ExternalLink className="w-3 h-3 ml-1" />
                       </a>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="text-sm font-medium text-gray-900 dark:text-white">
+                        {project.slug || 'TODO: add slug'}
+                      </div>
+                      <p className="mt-1 max-w-xs truncate text-xs text-gray-500">
+                        {project.summary || 'TODO: add summary'}
+                      </p>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
                       {project.niche}
